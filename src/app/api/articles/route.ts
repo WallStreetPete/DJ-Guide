@@ -3,7 +3,7 @@ import { getTopicBySlug } from "@/lib/topics";
 import { searchArticlesForTopic } from "@/lib/exa";
 
 export const runtime = "nodejs";
-export const revalidate = 60 * 60 * 24 * 7;
+export const revalidate = 604800;
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
