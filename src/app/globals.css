@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 240 5% 96%;
+    --card: 240 10% 7%;
+    --card-foreground: 240 5% 96%;
+    --popover: 240 10% 7%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 336 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 240 5% 92%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 260 85% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 18%;
+    --input: 240 6% 15%;
+    --ring: 336 100% 62%;
+    --radius: 0.6rem;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+  }
+  body {
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .prose-dj h2 {
+    @apply text-xl font-semibold text-foreground mt-8 mb-3;
+  }
+  .prose-dj p {
+    @apply text-muted-foreground leading-relaxed mb-3;
+  }
+  .prose-dj ul {
+    @apply list-disc pl-6 text-muted-foreground space-y-1 mb-3;
+  }
+  .prose-dj code {
+    @apply bg-secondary px-1.5 py-0.5 rounded text-primary text-sm;
+  }
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.35);
+  color: hsl(var(--primary-foreground));
+}
